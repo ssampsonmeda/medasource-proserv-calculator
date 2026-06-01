@@ -1,0 +1,214 @@
+bash
+
+cat /mnt/user-data/outputs/Medasource_ProServ_Calculator.html
+Output
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medasource ProServ Fee & Spread Calculator</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@2.44.0/tabler-icons.min.css">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: #f1f5f9; min-height: 100vh; display: flex; justify-content: center; padding: 2rem 1rem; }
+  .card { background: #fff; border-radius: 16px; box-shadow: 0 2px 16px rgba(0,0,0,0.08); max-width: 700px; width: 100%; padding: 2rem; height: fit-content; }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 1.75rem; }
+  .brand-logo { width: 42px; height: 42px; border-radius: 10px; background: #0C447C; display: flex; align-items: center; justify-content: center; }
+  .brand-logo i { color: #E6F1FB; font-size: 20px; }
+  .brand-name { font-size: 11px; color: #64748b; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 2px; }
+  .brand-title { font-size: 17px; font-weight: 600; color: #1e293b; }
+  .sec-label { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 10px; font-weight: 500; }
+  .inputs-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .inp-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; }
+  .inp-card label { display: block; font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 6px; font-weight: 500; }
+  .inp-wrap { display: flex; align-items: center; gap: 6px; }
+  .pfx { font-size: 14px; color: #94a3b8; }
+  .inp-card input[type=number] { width: 100%; font-size: 20px; font-weight: 600; color: #1e293b; background: transparent; border: none; outline: none; -moz-appearance: textfield; }
+  .inp-card input::-webkit-outer-spin-button, .inp-card input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(148px, 1fr)); gap: 8px; margin-bottom: 8px; }
+  .svc-btn { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 12px 14px; cursor: pointer; text-align: left; transition: all .15s; position: relative; }
+  .svc-btn:hover { border-color: #94a3b8; }
+  .svc-btn.on { background: #EFF6FF; border: 1.5px solid #2563EB; }
+  .svc-btn
+  .svc-btn .sn { font-size: 13px; font-weight: 500; color: #1e293b; line-height: 1.3; margin-bottom: 4px; padding-right: 20px; }
+  .svc-btn.on .sn { color: #1D4ED8; }
+  .svc-btn .sp { font-size: 11px; color: #64748b; }
+  .svc-btn.on .sp { color: #3B82F6; }
+  .svc-btn .ck { position: absolute; top: 10px; right: 10px; width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid #cbd5e1; display: flex; align-items: center; justify-content: center; transition: all .15s; }
+  .svc-btn.on .ck { background: #2563EB; border-color: #2563EB; }
+  .svc-btn.on .ck i { color: #fff; font-size: 10px; }
+  .nb-btn { width: 100%; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 16px; cursor: pointer; text-align: left; transition: all .15s; margin-bottom: 1.25rem; display: flex; align-items: flex-start; gap: 12px; }
+  .nb-btn:hover { border-color: #94a3b8; }
+  .nb-btn.on { background: #FAEEDA; border: 1.5px solid #BA7517; }
+  .nb-check { width: 20px; height: 20px; min-width: 20px; border-radius: 50%; border: 1.5px solid #cbd5e1; display: flex; align-items: center; justify-content: center; margin-top: 1px; transition: all .12s; }
+  .nb-btn.on .nb-check { background: #BA7517; border-color: #BA7517; }
+  .nb-btn.on .nb-check i { color: #FAEEDA; font-size: 11px; }
+  .nb-title { font-size: 13px; font-weight: 600; color: #1e293b; margin-bottom: 3px; }
+  .nb-btn.on .nb-title { color: #633806; }
+  .nb-sub { font-size: 11px; color: #64748b; font-style: italic; line-height: 1.5; }
+  .nb-btn.on .nb-sub { color: #854F0B; }
+  .nb-badge { display: inline-block; font-size: 10px; font-weight: 600; color: #854F0B; background: #FAC775; padding: 2px 7px; border-radius: 5px; margin-left: 6px; vertical-align: middle; }
+  .fee-row { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px 18px; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 14px; }
+  .fee-track { flex: 1; height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden; }
+  .fee-fill { height: 100%; background: #2563EB; border-radius: 4px; transition: width .35s cubic-bezier(.4,0,.2,1); }
+  .fee-fill.amber { background: #BA7517; }
+  .fee-lbl { font-size: 12px; color: #64748b; white-space: nowrap; font-weight: 500; }
+  .fee-right { display: flex; align-items: center; gap: 6px; }
+  .fee-pct { font-size: 20px; font-weight: 700; color: #1D4ED8; }
+  .fee-pct.amber { color: #633806; }
+  .cap-pill { font-size: 10px; padding: 2px 8px; border-radius: 6px; font-weight: 600; display: none; }
+  .cap-pill.blue { color: #2563EB; background: #DBEAFE; }
+  .cap-pill.amber { color: #854F0B; background: #FAC775; }
+  .dots { display: flex; gap: 4px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: #e2e8f0; transition: background .2s; }
+  .dot.blue { background: #2563EB; }
+  .dot.amber { background: #BA7517; }
+  hr { border: none; border-top: 1px solid #f1f5f9; margin: 1.5rem 0; }
+  .res-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 1.5rem; }
+  .rc { background: #f8fafc; border-radius: 10px; padding: 14px 16px; }
+  .rc .rl { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 4px; font-weight: 500; }
+  .rc .rv { font-size: 20px; font-weight: 600; color: #1e293b; }
+  .rc.big { background: #EFF6FF; border: 1.5px solid #2563EB; }
+  .rc.big .rl { color: #2563EB; }
+  .rc.big .rv { font-size: 30px; color: #1D4ED8; }
+  .bkdn { border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+  .brow { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-bottom: 1px solid #f1f5f9; font-size: 13px; }
+  .brow:last-child { border-bottom: none; }
+  .bl { color: #475569; font-weight: 500; }
+  .beq { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+  .bv { font-weight: 600; color: #1e293b; }
+  @media (max-width: 500px) { .inputs-row { grid-template-columns: 1fr; } .res-grid { grid-template-columns: 1fr; } .svc-grid { grid-template-columns: 1fr 1fr; } }
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="brand">
+    <div class="brand-logo"><i class="ti ti-calculator"></i></div>
+    <div>
+      <div class="brand-name">Medasource</div>
+      <div class="brand-title">ProServ Fee &amp; Spread Calculator</div>
+    </div>
+  </div>
+
+  <div class="sec-label">Inputs</div>
+  <div class="inputs-row">
+    <div class="inp-card"><label>Bill rate</label><div class="inp-wrap"><span class="pfx">$</span><input type="number" id="bill" value="100" min="0" step="1"></div></div>
+    <div class="inp-card"><label>Pay rate</label><div class="inp-wrap"><span class="pfx">$</span><input type="number" id="pay" value="20" min="0" step="1"></div></div>
+    <div class="inp-card"><label>Burden %</label><div class="inp-wrap"><input type="number" id="burden" value="16" min="0" max="100" step="1"><span class="pfx">%</span></div></div>
+  </div>
+
+  <div class="sec-label">ProServ services — select all that apply (1 pt = 1%, max 4% total)</div>
+  <div class="svc-grid" id="svc-grid"></div>
+
+  <button class="nb-btn" id="nb-btn">
+    <div class="nb-check"><i class="ti ti-check"></i></div>
+    <div>
+      <div class="nb-title">Non-billable internal PM or advisor on engagement <span class="nb-badge">auto 3%</span></div>
+      <div class="nb-sub">PM or advisor supporting the engagement but NOT written on the SOW — automatically triggers 3%</div>
+    </div>
+  </button>
+
+  <div class="fee-row">
+    <div class="fee-lbl">ProServ fee</div>
+    <div class="fee-track"><div class="fee-fill" id="fee-fill" style="width:0%"></div></div>
+    <div class="fee-right">
+      <div class="dots" id="dots"></div>
+      <div class="fee-pct" id="fee-pct">0.0%</div>
+      <span class="cap-pill blue" id="cap-pill">capped at 4%</span>
+    </div>
+  </div>
+
+  <hr>
+  <div class="sec-label">Results</div>
+  <div class="res-grid">
+    <div class="rc"><div class="rl">Adjusted bill rate</div><div class="rv" id="r-adj">—</div></div>
+    <div class="rc"><div class="rl">Burdened pay rate</div><div class="rv" id="r-bpay">—</div></div>
+    <div class="rc"><div class="rl">Gross margin / hr</div><div class="rv" id="r-gm">—</div></div>
+    <div class="rc big"><div class="rl">Weekly spread (40 hrs)</div><div class="rv" id="r-ws">—</div></div>
+  </div>
+
+  <hr>
+  <div class="sec-label">Formula breakdown</div>
+  <div class="bkdn" id="bkdn"></div>
+</div>
+
+<script>
+const SVCS=[
+  {name:"Finance",pts:0.5},{name:"Internal PMO Advisory",pts:1.0},
+  {name:"SOW",pts:1.0},{name:"Equipment",pts:0.5},
+  {name:"Logistics",pts:1.0},{name:"Onboarding",pts:1.0},
+  {name:"External Advisory",pts:1.0}
+];
+const MAX=4,NB_BASE=3;
+const sel=new Set();
+let nbOn=false;
+const f$=n=>'$'+n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+const fp=n=>n.toFixed(1)+'%';
+function getSelPts(){let p=0;sel.forEach(i=>p+=SVCS[i].pts);return p;}
+
+function init(){
+  const g=document.getElementById('svc-grid');
+  SVCS.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.className='svc-btn';b.id='svc-'+i;
+    b.innerHTML=`<div class="sn">${s.name}</div><div class="sp">${s.pts} pt${s.pts!==1?'s':''}</div><div class="ck"><i class="ti ti-check"></i></div>`;
+    b.onclick=()=>{
+      if(b.classList.contains('disabled-svc'))return;
+      sel.has(i)?(sel.delete(i),b.classList.remove('on')):(sel.add(i),b.classList.add('on'));
+      calc();
+    };
+    g.appendChild(b);
+  });
+  const d=document.getElementById('dots');
+  [0.5,1,1.5,2,2.5,3,3.5,4].forEach(v=>{const dot=document.createElement('div');dot.className='dot';dot.dataset.v=v;d.appendChild(dot);});
+  document.getElementById('nb-btn').onclick=()=>{nbOn=!nbOn;document.getElementById('nb-btn').classList.toggle('on',nbOn);calc();};
+  ['bill','pay','burden'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+  calc();
+}
+
+function calc(){
+  const bill=(parseFloat(document.getElementById('bill').value)||0);
+  const pay=(parseFloat(document.getElementById('pay').value)||0);
+  const burd=(parseFloat(document.getElementById('burden').value)||0)/100;
+  const selPts=getSelPts();
+  const totalPts=nbOn?NB_BASE+selPts:selPts;
+  const cappedPts=Math.min(totalPts,MAX);
+  const fee=cappedPts/100;
+  const isCapped=totalPts>=MAX&&totalPts>0;
+
+  const fillEl=document.getElementById('fee-fill');
+  const pctEl=document.getElementById('fee-pct');
+  const capEl=document.getElementById('cap-pill');
+  fillEl.style.width=(cappedPts/MAX*100).toFixed(1)+'%';
+  fillEl.className='fee-fill'+(nbOn?' amber':'');
+  pctEl.textContent=fp(cappedPts);
+  pctEl.className='fee-pct'+(nbOn?' amber':'');
+  capEl.style.display=isCapped?'inline-block':'none';
+  capEl.className='cap-pill '+(nbOn?'amber':'blue');
+  document.querySelectorAll('.dot').forEach(d=>{
+    const filled=parseFloat(d.dataset.v)<=cappedPts;
+    d.className='dot'+(filled?(nbOn?' amber':' blue'):'');
+  });
+
+  const adjBill=bill*(1-fee),burdenPay=pay*(1+burd);
+  const grossMgn=adjBill-burdenPay,weekly=grossMgn*40;
+  document.getElementById('r-adj').textContent=f$(adjBill);
+  document.getElementById('r-bpay').textContent=f$(burdenPay);
+  document.getElementById('r-gm').textContent=f$(grossMgn);
+  document.getElementById('r-ws').textContent=f$(weekly);
+
+  const nbNote=nbOn?` (3% non-billable PM${selPts>0?` + ${selPts.toFixed(1)} pts`:''})`:'';
+  document.getElementById('bkdn').innerHTML=[
+    ['ProServ fee %',      fp(cappedPts),  `${totalPts.toFixed(1)} pts total${isCapped?' — capped at 4%':''}${nbNote}`],
+    ['Adjusted bill rate', f$(adjBill),    `${f$(bill)} × (1 − ${fp(cappedPts)})`],
+    ['Burdened pay rate',  f$(burdenPay),  `${f$(pay)} × (1 + ${fp(burd*100)})`],
+    ['Gross margin / hr',  f$(grossMgn),   `${f$(adjBill)} − ${f$(burdenPay)}`],
+    ['Weekly spread',      f$(weekly),     `${f$(grossMgn)} × 40 hrs`],
+  ].map(([l,v,eq])=>`<div class="brow"><div><div class="bl">${l}</div><div class="beq">${eq}</div></div><div class="bv">${v}</div></div>`).join('');
+}
+init();
+</script>
+</body>
+</html>
